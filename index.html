@@ -1,8 +1,67 @@
-<!DOCTYPE html>
-<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Günlük Rapor v3.0 | Naula Projects</title><link rel="stylesheet" href="style.css?v=3.0">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.3/dist/jspdf.umd.min.js"></script>
-</head><body>
-<div class="auth" id="auth"><div class="authbox"><div class="brand"><div class="mark">N</div><div>NAULA PROJECTS<small>GÜNLÜK RAPOR v3.0</small></div></div><h1 id="authTitle">Hesabına giriş yap</h1><p class="muted">Projelerin ve raporların tek bir yerde.</p><form id="authForm"><label>Kullanıcı adı</label><input id="authUsername" autocomplete="username" autocapitalize="none" maxlength="30" required placeholder="Kullanıcı adın"><label>Şifre</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="En az 8 karakter"><button class="primary" id="authSubmit" type="submit">Giriş yap</button></form><button class="ghost" id="authToggle">Hesabın yok mu? Üye ol</button></div></div>
-<div class="shell" id="shell" hidden><aside class="sidebar"><div class="brand"><div class="mark">N</div><div>NAULA PROJECTS<small>GÜNLÜK RAPOR 3.0</small></div></div><nav class="nav"><button data-view="home">◈ Genel bakış</button><button data-view="projects">▣ Projelerim</button><button data-view="reports">▤ Raporlarım</button><button data-view="photos">▧ Şantiye Fotoğrafları</button><button data-view="new">＋ Yeni rapor</button><button data-view="account">⚙ Hesabım</button></nav><div class="account"><div><div id="usernameDisplay"></div><small class="muted">Güvenli çalışma alanı</small></div><button id="logout">Çıkış yap</button></div></aside><main class="main" id="content"></main></div><div id="notice" class="notice" hidden role="status"></div><div id="busy" class="busycover" hidden><div><div class="spinner"></div><span id="busyText"></span></div></div><script src="app.js?v=3.0"></script></body></html>
+<!doctype html>
+<html lang="tr" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://dztxldgjwbdsdxilogas.supabase.co; font-src 'self'; connect-src 'self' https://dztxldgjwbdsdxilogas.supabase.co wss://dztxldgjwbdsdxilogas.supabase.co wss://irc-ws.chat.twitch.tv wss://*.pusher.com https://kick.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lucky Draw – Canlı Yayın Çekiliş Sistemi</title>
+<meta name="description" content="Kick ve Twitch yayıncıları için çekiliş, şans çarkı, kutu açma ve bilye yarışı. Sohbetten otomatik katılım, OBS yayın ekranı ve kayıtlı sonuçlar.">
+<meta name="theme-color" content="#0b0716">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Lucky Draw">
+<meta name="apple-mobile-web-app-title" content="Lucky Draw">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://mecayapp.github.io/luckydraw/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lucky Draw">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Lucky Draw – Canlı Yayın Çekiliş Sistemi">
+<meta property="og:description" content="Çekiliş, Şans Çarkı, Kutu Açma ve Bilye Yarışı. Kick ve Twitch sohbetinden otomatik katılım, OBS yayın ekranı ve kayıtlı sonuçlar.">
+<meta property="og:url" content="https://mecayapp.github.io/luckydraw/">
+<meta property="og:image" content="https://mecayapp.github.io/luckydraw/assets/og.jpg?v=9d805e314c">
+<meta property="og:image:secure_url" content="https://mecayapp.github.io/luckydraw/assets/og.jpg?v=9d805e314c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lucky Draw: Çekiliş, Şans Çarkı, Kutu Açma ve Bilye Yarışı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lucky Draw – Canlı Yayın Çekiliş Sistemi">
+<meta name="twitter:description" content="Çekiliş, Şans Çarkı, Kutu Açma ve Bilye Yarışı. Sohbetten otomatik katılım ve OBS yayın ekranı.">
+<meta name="twitter:image" content="https://mecayapp.github.io/luckydraw/assets/og.jpg?v=9d805e314c">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png?v=211" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=211">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/ldhubot-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.67a0e248b1.css">
+<script src="assets/js/boot.01cd77945b.js"></script>
+<link rel="modulepreload" href="assets/js/c/DOT7YIPW.js">
+<link rel="modulepreload" href="assets/js/c/4AE2IUCU.js">
+<link rel="modulepreload" href="assets/js/c/B2YYUC4N.js">
+<link rel="modulepreload" href="assets/js/c/O6OHSHW5.js">
+<link rel="modulepreload" href="assets/js/c/WG7YNYKP.js">
+<link rel="modulepreload" href="assets/js/c/OXPRLGDG.js">
+<link rel="modulepreload" href="assets/js/c/2YYTJVSD.js">
+<link rel="modulepreload" href="assets/js/c/5XNZ5EDL.js">
+<link rel="modulepreload" href="assets/js/c/JPWMTEHN.js">
+<link rel="modulepreload" href="assets/js/c/NMVFWDNL.js">
+<link rel="modulepreload" href="assets/js/c/25RHXRYV.js">
+<link rel="modulepreload" href="assets/js/c/7N5MS3RO.js">
+<link rel="modulepreload" href="assets/js/c/RMESGHWW.js">
+<link rel="modulepreload" href="assets/js/c/7UQVDSGG.js">
+<link rel="modulepreload" href="assets/js/c/BSJLOLWX.js">
+<link rel="modulepreload" href="assets/js/c/UMHHLPOE.js">
+<link rel="modulepreload" href="assets/js/c/DYESTC7J.js">
+<link rel="modulepreload" href="assets/js/c/2DDXPDXZ.js">
+<script type="module" src="assets/js/app.AO5XWEPD.js"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="grain"></div></div>
+<div id="shell"><noscript><div style="padding:40px 20px;text-align:center;font-family:sans-serif;color:#fff">Lucky Draw'u kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</div></noscript></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
